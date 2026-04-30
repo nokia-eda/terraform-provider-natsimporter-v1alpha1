@@ -1,0 +1,62 @@
+provider:
+  name: natsimporter
+
+data_sources:
+  app_group:
+    read:
+      path: /apps/natsimporter.eda.nokia.com
+      method: GET
+
+  cluster_subscriber:
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: GET
+
+  cluster_subscriber_list:
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+      method: GET
+
+  resource_list:
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1
+      method: GET
+
+  subscriber:
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: GET
+
+  subscriber_list:
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+      method: GET
+
+resources:
+  cluster_subscriber:
+    create:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+      method: POST
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: GET
+    update:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: PUT
+    delete:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: DELETE
+
+  subscriber:
+    create:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+      method: POST
+    read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: GET
+    update:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: PUT
+    delete:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: DELETE

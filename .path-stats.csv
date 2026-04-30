@@ -1,0 +1,27 @@
+Path,Method,Schema,Model Name,Supported,Datasource,Resource
+/apps/natsimporter.eda.nokia.com,GET,AppGroup,app_group,true,true,false
+/apps/natsimporter.eda.nokia.com/v1alpha1,GET,ResourceList,resource_list,true,true,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/_ui/{pathname},GET,UIResult,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers,DELETE,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriberList,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers,GET,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriberList,cluster_subscriber_list,true,true,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers,POST,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber,cluster_subscriber,true,false,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/_deleted,GET,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber_DeletedResources,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name},DELETE,Status,cluster_subscriber,true,false,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name},GET,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber,cluster_subscriber,true,true,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name},PATCH,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name},PUT,com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber,cluster_subscriber,true,false,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_revs,GET,ResourceHistory,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_targets,GET,IntentTargets,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_topology,POST,K8STopologyRequest,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers,DELETE,com.nokia.eda.natsimporter.v1alpha1.SubscriberList,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers,GET,com.nokia.eda.natsimporter.v1alpha1.SubscriberList,subscriber_list,true,true,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers,POST,com.nokia.eda.natsimporter.v1alpha1.Subscriber,subscriber,true,false,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/_deleted,GET,com.nokia.eda.natsimporter.v1alpha1.Subscriber_DeletedResources,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name},DELETE,Status,subscriber,true,false,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name},GET,com.nokia.eda.natsimporter.v1alpha1.Subscriber,subscriber,true,true,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name},PATCH,com.nokia.eda.natsimporter.v1alpha1.Subscriber,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name},PUT,com.nokia.eda.natsimporter.v1alpha1.Subscriber,subscriber,true,false,true
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}/_revs,GET,ResourceHistory,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}/_targets,GET,IntentTargets,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}/_topology,POST,K8STopologyRequest,,false,false,false
+/apps/natsimporter.eda.nokia.com/v1alpha1/subscribers,GET,com.nokia.eda.natsimporter.v1alpha1.SubscriberList,,false,false,false

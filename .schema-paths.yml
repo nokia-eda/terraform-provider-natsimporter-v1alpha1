@@ -1,0 +1,155 @@
+app_group:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com
+      method: GET
+
+intent_targets:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_targets
+      method: GET
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}/_targets
+      method: GET
+
+k8_s_topology_request:
+  - create:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_topology
+      method: POST
+  - create:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}/_topology
+      method: POST
+
+resource_history:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_revs
+      method: GET
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}/_revs
+      method: GET
+
+resource_list:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1
+      method: GET
+
+status:
+  - delete:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: DELETE
+  - delete:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: DELETE
+
+ui_result:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/_ui/{pathname}
+      method: GET
+
+com.nokia.eda.natsimporter.v1alpha1.cluster_subscriber:
+  - create:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+      method: POST
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: GET
+  - update:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: PUT
+  - update:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+      method: PATCH
+
+com.nokia.eda.natsimporter.v1alpha1.cluster_subscriber_list:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+      method: GET
+  - delete:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+      method: DELETE
+
+com.nokia.eda.natsimporter.v1alpha1.cluster_subscriber_deleted_resources:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/_deleted
+      method: GET
+
+com.nokia.eda.natsimporter.v1alpha1.subscriber:
+  - create:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+      method: POST
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: GET
+  - update:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: PUT
+  - update:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+      method: PATCH
+
+com.nokia.eda.natsimporter.v1alpha1.subscriber_list:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+      method: GET
+  - delete:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+      method: DELETE
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/subscribers
+      method: GET
+
+com.nokia.eda.natsimporter.v1alpha1.subscriber_deleted_resources:
+  - read:
+      path: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/_deleted
+      method: GET
+
+totalPaths: 16
+totalSchemas: 59
+usedSchemas: 13
+unusedSchemas: 46
+unusedSchemaList:
+  - AppGroupVersion
+  - ErrorResponse
+  - IntentTarget
+  - K8SPatchOp
+  - OverlayState
+  - Patch
+  - Resource
+  - ResourceHistoryEntry
+  - ResourceTopology
+  - StatusDetails
+  - TopoAttrMetadata
+  - TopoAttribute
+  - TopoBoolExpression
+  - TopoBoolLiteral
+  - TopoElemMetadata
+  - TopoEndpointBoolExpression
+  - TopoField
+  - TopoFixedBoolExpression
+  - TopoLabelSelector
+  - TopoLiteralStatusOrBadge
+  - TopoLiteralValue
+  - TopoLogicalExpression
+  - TopoNodeGrouping
+  - TopoOverlayEndpoint
+  - TopoOverlayEndpointState
+  - TopoOverlayLink
+  - TopoOverlayLinkGroup
+  - TopoOverlayLinkGroupEndpoint
+  - TopoOverlayLinkState
+  - TopoOverlayNode
+  - TopoOverlayNodeOrGroup
+  - TopoOverlayNodeState
+  - TopoOverlayValue
+  - TopoSchema
+  - TopoStateFilter
+  - TopoValue
+  - TopoValueExpression
+  - Topology
+  - com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber_DeletedResourceEntry
+  - com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber_alarms
+  - com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber_deviations
+  - com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber_metadata
+  - com.nokia.eda.natsimporter.v1alpha1.Subscriber_DeletedResourceEntry
+  - com.nokia.eda.natsimporter.v1alpha1.Subscriber_alarms
+  - com.nokia.eda.natsimporter.v1alpha1.Subscriber_deviations
+  - com.nokia.eda.natsimporter.v1alpha1.Subscriber_metadata

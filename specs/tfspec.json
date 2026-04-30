@@ -1,0 +1,2674 @@
+{
+    "datasources": [
+        {
+            "name": "app_group",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "preferred_version",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "group_version",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "version",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "versions",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "group_version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "cluster_subscriber",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "name of the ClusterSubscriber"
+                        }
+                    },
+                    {
+                        "name": "hash",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "resource content will be returned as it was at the time of this git hash"
+                        }
+                    },
+                    {
+                        "name": "alarms",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "critical",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "major",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "minor",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "warning",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "deviations",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "metadata",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "annotations",
+                                    "map": {
+                                        "computed_optional_required": "computed",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "labels",
+                                    "map": {
+                                        "computed_optional_required": "computed",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "name",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "namespace",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spec",
+                        "single_nested": {
+                            "computed_optional_required": "optional",
+                            "attributes": [
+                                {
+                                    "name": "ack",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "ack_policy",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "NATS Ack Policy."
+                                                }
+                                            },
+                                            {
+                                                "name": "ack_wait",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "NATS Ack Wait time."
+                                                }
+                                            },
+                                            {
+                                                "name": "max_retries",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "NATS Max Retries."
+                                                }
+                                            }
+                                        ],
+                                        "description": "Ack Policy Configuration."
+                                    }
+                                },
+                                {
+                                    "name": "batch_size",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "client_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Client name.\nFor Jetstream this is the consumer durable name."
+                                    }
+                                },
+                                {
+                                    "name": "condition",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Condition to check. CEL expression.\nIf not set, the message is published."
+                                    }
+                                },
+                                {
+                                    "name": "credentials_secret_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
+                                    }
+                                },
+                                {
+                                    "name": "data",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "deliver_policy",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Deliver policy."
+                                    }
+                                },
+                                {
+                                    "name": "max_bytes",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "mode",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
+                                    }
+                                },
+                                {
+                                    "name": "path",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "pull_timeout",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Expiry timer for the pull request"
+                                    }
+                                },
+                                {
+                                    "name": "servers",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "List of NATS servers to connect to."
+                                    }
+                                },
+                                {
+                                    "name": "subject",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Subject to subscribe to."
+                                    }
+                                },
+                                {
+                                    "name": "tls",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "from_files",
+                                                "single_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "attributes": [
+                                                        {
+                                                            "name": "ca_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "Path to a certificate authority file."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "cert_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client certificate file location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "key_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client private key location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "skip_verify",
+                                                            "bool": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "If true the client will not verify the server's certificate."
+                                                            }
+                                                        }
+                                                    ],
+                                                    "description": "Certificates files."
+                                                }
+                                            },
+                                            {
+                                                "name": "from_secret",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
+                                                }
+                                            },
+                                            {
+                                                "name": "trust_bundle",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
+                                                }
+                                            }
+                                        ],
+                                        "description": "TLS configuration."
+                                    }
+                                },
+                                {
+                                    "name": "type",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Type of subscriber."
+                                    }
+                                }
+                            ],
+                            "description": "spec defines the desired state of ClusterSubscriber"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "ack_pending_count",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "connected",
+                                    "bool": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "consumer",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "error",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "last_reconnected_time",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ],
+                            "description": "status defines the observed state of ClusterSubscriber"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "cluster_subscriber_list",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "fields",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "a comma-separated list of resource fields to fetch/return.  If unspecified, all fields are fetched.  If empty, only key-fields are fetched."
+                        }
+                    },
+                    {
+                        "name": "filter",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "an EQL \"where\" expression that will be used to filter the set of resources returned."
+                        }
+                    },
+                    {
+                        "name": "label_selector",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "A label selector string to filter the results based on resource labels. If specified multiple times, the union of resources which satisfy a label-selector will be returned."
+                        }
+                    },
+                    {
+                        "name": "labelselector",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "Deprecated: a label selector string to filter the results based on CR labels"
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "items",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "alarms",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "critical",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "major",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "minor",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "warning",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "api_version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "deviations",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "count",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "kind",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "annotations",
+                                                    "map": {
+                                                        "computed_optional_required": "computed",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "name": "labels",
+                                                    "map": {
+                                                        "computed_optional_required": "computed",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "name": "name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "namespace",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "spec",
+                                        "single_nested": {
+                                            "computed_optional_required": "optional",
+                                            "attributes": [
+                                                {
+                                                    "name": "ack",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "ack_policy",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "NATS Ack Policy."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "ack_wait",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "NATS Ack Wait time."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "max_retries",
+                                                                "int64": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "NATS Max Retries."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "Ack Policy Configuration."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "batch_size",
+                                                    "int64": {
+                                                        "computed_optional_required": "optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "client_name",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Client name.\nFor Jetstream this is the consumer durable name."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "condition",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Condition to check. CEL expression.\nIf not set, the message is published."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "credentials_secret_name",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "data",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "deliver_policy",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Deliver policy."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "max_bytes",
+                                                    "int64": {
+                                                        "computed_optional_required": "optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "mode",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "path",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "pull_timeout",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Expiry timer for the pull request"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "servers",
+                                                    "list": {
+                                                        "computed_optional_required": "optional",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        },
+                                                        "description": "List of NATS servers to connect to."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "subject",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Subject to subscribe to."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "tls",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "from_files",
+                                                                "single_nested": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "attributes": [
+                                                                        {
+                                                                            "name": "ca_file",
+                                                                            "string": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "Path to a certificate authority file."
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "name": "cert_file",
+                                                                            "string": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "The client certificate file location."
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "name": "key_file",
+                                                                            "string": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "The client private key location."
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "name": "skip_verify",
+                                                                            "bool": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "If true the client will not verify the server's certificate."
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "description": "Certificates files."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "from_secret",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "trust_bundle",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "TLS configuration."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "type",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Type of subscriber."
+                                                    }
+                                                }
+                                            ],
+                                            "description": "spec defines the desired state of ClusterSubscriber"
+                                        }
+                                    },
+                                    {
+                                        "name": "status",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "ack_pending_count",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "connected",
+                                                    "bool": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "consumer",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "error",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "last_reconnected_time",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "last_seen_time",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ],
+                                            "description": "status defines the observed state of ClusterSubscriber"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "resource_list",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "group_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "resources",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "kind",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "name",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "namespaced",
+                                        "bool": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "read_only",
+                                        "bool": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "singular_name",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "ui_category",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "subscriber",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "name of the Subscriber"
+                        }
+                    },
+                    {
+                        "name": "hash",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "resource content will be returned as it was at the time of this git hash"
+                        }
+                    },
+                    {
+                        "name": "namespace",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "the namespace scope in which to operate"
+                        }
+                    },
+                    {
+                        "name": "alarms",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "critical",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "major",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "minor",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "warning",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "deviations",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "metadata",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "annotations",
+                                    "map": {
+                                        "computed_optional_required": "computed",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "labels",
+                                    "map": {
+                                        "computed_optional_required": "computed",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "name",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "namespace",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spec",
+                        "single_nested": {
+                            "computed_optional_required": "optional",
+                            "attributes": [
+                                {
+                                    "name": "ack",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "ack_policy",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "NATS Ack Policy."
+                                                }
+                                            },
+                                            {
+                                                "name": "ack_wait",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "NATS Ack Wait time."
+                                                }
+                                            },
+                                            {
+                                                "name": "max_retries",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "NATS Max Retries."
+                                                }
+                                            }
+                                        ],
+                                        "description": "Ack Policy Configuration."
+                                    }
+                                },
+                                {
+                                    "name": "batch_size",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "client_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Client name.\nFor Jetstream this is the consumer durable name."
+                                    }
+                                },
+                                {
+                                    "name": "condition",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Condition to check. CEL expression.\nIf not set, the message is published."
+                                    }
+                                },
+                                {
+                                    "name": "credentials_secret_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
+                                    }
+                                },
+                                {
+                                    "name": "data",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "deliver_policy",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Deliver policy."
+                                    }
+                                },
+                                {
+                                    "name": "max_bytes",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "mode",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
+                                    }
+                                },
+                                {
+                                    "name": "path",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "pull_timeout",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Expiry timer for the pull request"
+                                    }
+                                },
+                                {
+                                    "name": "servers",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "List of NATS servers to connect to."
+                                    }
+                                },
+                                {
+                                    "name": "subject",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Subject to subscribe to."
+                                    }
+                                },
+                                {
+                                    "name": "tls",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "from_files",
+                                                "single_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "attributes": [
+                                                        {
+                                                            "name": "ca_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "Path to a certificate authority file."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "cert_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client certificate file location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "key_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client private key location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "skip_verify",
+                                                            "bool": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "If true the client will not verify the server's certificate."
+                                                            }
+                                                        }
+                                                    ],
+                                                    "description": "Certificates files."
+                                                }
+                                            },
+                                            {
+                                                "name": "from_secret",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
+                                                }
+                                            },
+                                            {
+                                                "name": "trust_bundle",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
+                                                }
+                                            }
+                                        ],
+                                        "description": "TLS configuration."
+                                    }
+                                },
+                                {
+                                    "name": "type",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Type of subscriber."
+                                    }
+                                }
+                            ],
+                            "description": "spec defines the desired state of Subscriber"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "ack_pending_count",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "connected",
+                                    "bool": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "consumer",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "error",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "last_reconnected_time",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ],
+                            "description": "status defines the observed state of Subscriber"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "subscriber_list",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "fields",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "a comma-separated list of resource fields to fetch/return.  If unspecified, all fields are fetched.  If empty, only key-fields are fetched."
+                        }
+                    },
+                    {
+                        "name": "filter",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "an EQL \"where\" expression that will be used to filter the set of resources returned."
+                        }
+                    },
+                    {
+                        "name": "label_selector",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "A label selector string to filter the results based on resource labels. If specified multiple times, the union of resources which satisfy a label-selector will be returned."
+                        }
+                    },
+                    {
+                        "name": "labelselector",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "Deprecated: a label selector string to filter the results based on CR labels"
+                        }
+                    },
+                    {
+                        "name": "namespace",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "the namespace scope in which to operate"
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "items",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "alarms",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "critical",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "major",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "minor",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "warning",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "api_version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "deviations",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "count",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "kind",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "annotations",
+                                                    "map": {
+                                                        "computed_optional_required": "computed",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "name": "labels",
+                                                    "map": {
+                                                        "computed_optional_required": "computed",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "name": "name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "namespace",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "spec",
+                                        "single_nested": {
+                                            "computed_optional_required": "optional",
+                                            "attributes": [
+                                                {
+                                                    "name": "ack",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "ack_policy",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "NATS Ack Policy."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "ack_wait",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "NATS Ack Wait time."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "max_retries",
+                                                                "int64": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "NATS Max Retries."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "Ack Policy Configuration."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "batch_size",
+                                                    "int64": {
+                                                        "computed_optional_required": "optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "client_name",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Client name.\nFor Jetstream this is the consumer durable name."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "condition",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Condition to check. CEL expression.\nIf not set, the message is published."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "credentials_secret_name",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "data",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "deliver_policy",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Deliver policy."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "max_bytes",
+                                                    "int64": {
+                                                        "computed_optional_required": "optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "mode",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "path",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "pull_timeout",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Expiry timer for the pull request"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "servers",
+                                                    "list": {
+                                                        "computed_optional_required": "optional",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        },
+                                                        "description": "List of NATS servers to connect to."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "subject",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Subject to subscribe to."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "tls",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "from_files",
+                                                                "single_nested": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "attributes": [
+                                                                        {
+                                                                            "name": "ca_file",
+                                                                            "string": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "Path to a certificate authority file."
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "name": "cert_file",
+                                                                            "string": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "The client certificate file location."
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "name": "key_file",
+                                                                            "string": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "The client private key location."
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "name": "skip_verify",
+                                                                            "bool": {
+                                                                                "computed_optional_required": "optional",
+                                                                                "description": "If true the client will not verify the server's certificate."
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "description": "Certificates files."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "from_secret",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "trust_bundle",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "TLS configuration."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "type",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Type of subscriber."
+                                                    }
+                                                }
+                                            ],
+                                            "description": "spec defines the desired state of Subscriber"
+                                        }
+                                    },
+                                    {
+                                        "name": "status",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "ack_pending_count",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "connected",
+                                                    "bool": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "consumer",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "error",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "last_reconnected_time",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "last_seen_time",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ],
+                                            "description": "status defines the observed state of Subscriber"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "provider": {
+        "name": "natsimporter"
+    },
+    "resources": [
+        {
+            "name": "cluster_subscriber",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "alarms",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "critical",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "major",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "minor",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "warning",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "default": {
+                                "static": "natsimporter.eda.nokia.com/v1alpha1"
+                            },
+                            "validators": [
+                                {
+                                    "custom": {
+                                        "imports": [
+                                            {
+                                                "path": "regexp"
+                                            },
+                                            {
+                                                "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                            }
+                                        ],
+                                        "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^natsimporter\\\\.eda\\\\.nokia\\\\.com/v1alpha1$\"), \"\")"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "deviations",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "default": {
+                                "static": "ClusterSubscriber"
+                            },
+                            "validators": [
+                                {
+                                    "custom": {
+                                        "imports": [
+                                            {
+                                                "path": "regexp"
+                                            },
+                                            {
+                                                "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                            }
+                                        ],
+                                        "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^ClusterSubscriber$\"), \"\")"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "metadata",
+                        "single_nested": {
+                            "computed_optional_required": "required",
+                            "attributes": [
+                                {
+                                    "name": "annotations",
+                                    "map": {
+                                        "computed_optional_required": "computed_optional",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "labels",
+                                    "map": {
+                                        "computed_optional_required": "computed_optional",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "name",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.LengthAtMost(253)"
+                                                }
+                                            },
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "regexp"
+                                                        },
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$\"), \"\")"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "namespace",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "eda-system"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spec",
+                        "single_nested": {
+                            "computed_optional_required": "required",
+                            "attributes": [
+                                {
+                                    "name": "ack",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "ack_policy",
+                                                "string": {
+                                                    "computed_optional_required": "computed_optional",
+                                                    "default": {
+                                                        "static": "all"
+                                                    },
+                                                    "description": "NATS Ack Policy.",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "stringvalidator.OneOf(\n\"all\",\n\"explicit\",\n\"none\",\n)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "ack_wait",
+                                                "string": {
+                                                    "computed_optional_required": "computed_optional",
+                                                    "default": {
+                                                        "static": "5s"
+                                                    },
+                                                    "description": "NATS Ack Wait time."
+                                                }
+                                            },
+                                            {
+                                                "name": "max_retries",
+                                                "int64": {
+                                                    "computed_optional_required": "computed_optional",
+                                                    "default": {
+                                                        "static": 3
+                                                    },
+                                                    "description": "NATS Max Retries.",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "int64validator.AtLeast(0)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "description": "Ack Policy Configuration."
+                                    }
+                                },
+                                {
+                                    "name": "batch_size",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "client_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Client name.\nFor Jetstream this is the consumer durable name."
+                                    }
+                                },
+                                {
+                                    "name": "condition",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Condition to check. CEL expression.\nIf not set, the message is published."
+                                    }
+                                },
+                                {
+                                    "name": "credentials_secret_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
+                                    }
+                                },
+                                {
+                                    "name": "data",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "deliver_policy",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "new"
+                                        },
+                                        "description": "Deliver policy.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.OneOf(\n\"all\",\n\"last\",\n\"new\",\n)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "max_bytes",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "mode",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "push"
+                                        },
+                                        "description": "Jetstream Subscriber Mode. Required only when type is Jetstream.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.OneOf(\n\"push\",\n\"pull\",\n)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "path",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "pull_timeout",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Expiry timer for the pull request"
+                                    }
+                                },
+                                {
+                                    "name": "servers",
+                                    "list": {
+                                        "computed_optional_required": "required",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "List of NATS servers to connect to.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "listvalidator.SizeAtLeast(1)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "subject",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "description": "Subject to subscribe to.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.LengthAtLeast(1)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "tls",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "from_files",
+                                                "single_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "attributes": [
+                                                        {
+                                                            "name": "ca_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "Path to a certificate authority file."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "cert_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client certificate file location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "key_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client private key location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "skip_verify",
+                                                            "bool": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "If true the client will not verify the server's certificate."
+                                                            }
+                                                        }
+                                                    ],
+                                                    "description": "Certificates files."
+                                                }
+                                            },
+                                            {
+                                                "name": "from_secret",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
+                                                }
+                                            },
+                                            {
+                                                "name": "trust_bundle",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
+                                                }
+                                            }
+                                        ],
+                                        "description": "TLS configuration."
+                                    }
+                                },
+                                {
+                                    "name": "type",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "NATS"
+                                        },
+                                        "description": "Type of subscriber.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.OneOf(\n\"NATS\",\n\"Jetstream\",\n)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "description": "spec defines the desired state of ClusterSubscriber"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "ack_pending_count",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "connected",
+                                    "bool": {
+                                        "computed_optional_required": "required"
+                                    }
+                                },
+                                {
+                                    "name": "consumer",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "error",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "last_reconnected_time",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ],
+                            "description": "status defines the observed state of ClusterSubscriber"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "name of the ClusterSubscriber"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "subscriber",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "alarms",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "critical",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "major",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "minor",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "warning",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "default": {
+                                "static": "natsimporter.eda.nokia.com/v1alpha1"
+                            },
+                            "validators": [
+                                {
+                                    "custom": {
+                                        "imports": [
+                                            {
+                                                "path": "regexp"
+                                            },
+                                            {
+                                                "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                            }
+                                        ],
+                                        "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^natsimporter\\\\.eda\\\\.nokia\\\\.com/v1alpha1$\"), \"\")"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "deviations",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "default": {
+                                "static": "Subscriber"
+                            },
+                            "validators": [
+                                {
+                                    "custom": {
+                                        "imports": [
+                                            {
+                                                "path": "regexp"
+                                            },
+                                            {
+                                                "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                            }
+                                        ],
+                                        "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^Subscriber$\"), \"\")"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "metadata",
+                        "single_nested": {
+                            "computed_optional_required": "required",
+                            "attributes": [
+                                {
+                                    "name": "annotations",
+                                    "map": {
+                                        "computed_optional_required": "computed_optional",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "labels",
+                                    "map": {
+                                        "computed_optional_required": "computed_optional",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "name",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.LengthAtMost(253)"
+                                                }
+                                            },
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "regexp"
+                                                        },
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$\"), \"\")"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "namespace",
+                                    "string": {
+                                        "computed_optional_required": "required"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spec",
+                        "single_nested": {
+                            "computed_optional_required": "required",
+                            "attributes": [
+                                {
+                                    "name": "ack",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "ack_policy",
+                                                "string": {
+                                                    "computed_optional_required": "computed_optional",
+                                                    "default": {
+                                                        "static": "all"
+                                                    },
+                                                    "description": "NATS Ack Policy.",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "stringvalidator.OneOf(\n\"all\",\n\"explicit\",\n\"none\",\n)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "ack_wait",
+                                                "string": {
+                                                    "computed_optional_required": "computed_optional",
+                                                    "default": {
+                                                        "static": "5s"
+                                                    },
+                                                    "description": "NATS Ack Wait time."
+                                                }
+                                            },
+                                            {
+                                                "name": "max_retries",
+                                                "int64": {
+                                                    "computed_optional_required": "computed_optional",
+                                                    "default": {
+                                                        "static": 3
+                                                    },
+                                                    "description": "NATS Max Retries.",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "int64validator.AtLeast(0)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "description": "Ack Policy Configuration."
+                                    }
+                                },
+                                {
+                                    "name": "batch_size",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "client_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Client name.\nFor Jetstream this is the consumer durable name."
+                                    }
+                                },
+                                {
+                                    "name": "condition",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Condition to check. CEL expression.\nIf not set, the message is published."
+                                    }
+                                },
+                                {
+                                    "name": "credentials_secret_name",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
+                                    }
+                                },
+                                {
+                                    "name": "data",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "deliver_policy",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "new"
+                                        },
+                                        "description": "Deliver policy.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.OneOf(\n\"all\",\n\"last\",\n\"new\",\n)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "max_bytes",
+                                    "int64": {
+                                        "computed_optional_required": "optional"
+                                    }
+                                },
+                                {
+                                    "name": "mode",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "push"
+                                        },
+                                        "description": "Jetstream Subscriber Mode. Required only when type is Jetstream.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.OneOf(\n\"push\",\n\"pull\",\n)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "path",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
+                                    }
+                                },
+                                {
+                                    "name": "pull_timeout",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Expiry timer for the pull request"
+                                    }
+                                },
+                                {
+                                    "name": "servers",
+                                    "list": {
+                                        "computed_optional_required": "required",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "List of NATS servers to connect to.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "listvalidator.SizeAtLeast(1)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "subject",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "description": "Subject to subscribe to.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.LengthAtLeast(1)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "tls",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "from_files",
+                                                "single_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "attributes": [
+                                                        {
+                                                            "name": "ca_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "Path to a certificate authority file."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "cert_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client certificate file location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "key_file",
+                                                            "string": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "The client private key location."
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "skip_verify",
+                                                            "bool": {
+                                                                "computed_optional_required": "optional",
+                                                                "description": "If true the client will not verify the server's certificate."
+                                                            }
+                                                        }
+                                                    ],
+                                                    "description": "Certificates files."
+                                                }
+                                            },
+                                            {
+                                                "name": "from_secret",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
+                                                }
+                                            },
+                                            {
+                                                "name": "trust_bundle",
+                                                "string": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
+                                                }
+                                            }
+                                        ],
+                                        "description": "TLS configuration."
+                                    }
+                                },
+                                {
+                                    "name": "type",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "NATS"
+                                        },
+                                        "description": "Type of subscriber.",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.OneOf(\n\"NATS\",\n\"Jetstream\",\n)"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "description": "spec defines the desired state of Subscriber"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "ack_pending_count",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "connected",
+                                    "bool": {
+                                        "computed_optional_required": "required"
+                                    }
+                                },
+                                {
+                                    "name": "consumer",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "error",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "last_reconnected_time",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ],
+                            "description": "status defines the observed state of Subscriber"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "name of the Subscriber"
+                        }
+                    },
+                    {
+                        "name": "namespace",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "the namespace scope in which to operate"
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "version": "0.1"
+}
