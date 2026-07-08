@@ -1,0 +1,41 @@
+datasources:
+  - model_name: app_group
+    oas_endpoint: /apps/natsimporter.eda.nokia.com
+    oas_schema: AppGroup
+  - model_name: resource_list
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1
+    oas_schema: ResourceList
+  - model_name: cluster_subscriber_list
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+    oas_schema: com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriberList
+  - model_name: cluster_subscriber
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}
+    oas_schema: com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber
+  - model_name: subscriber_list
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+    oas_schema: com.nokia.eda.natsimporter.v1alpha1.SubscriberList
+  - model_name: subscriber
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/{name}
+    oas_schema: com.nokia.eda.natsimporter.v1alpha1.Subscriber
+
+resources:
+  - model_name: cluster_subscriber
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers
+    oas_schema: com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber
+  - model_name: subscriber
+    oas_endpoint: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers
+    oas_schema: com.nokia.eda.natsimporter.v1alpha1.Subscriber
+
+qualified:
+  datasources:
+    - oas_schema: IntentTargets
+      get: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_targets
+    - oas_schema: ResourceHistory
+      get: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/{name}/_revs
+    - oas_schema: UIResult
+      get: /apps/natsimporter.eda.nokia.com/v1alpha1/_ui/{pathname}
+    - oas_schema: com.nokia.eda.natsimporter.v1alpha1.ClusterSubscriber_DeletedResources
+      get: /apps/natsimporter.eda.nokia.com/v1alpha1/clustersubscribers/_deleted
+    - oas_schema: com.nokia.eda.natsimporter.v1alpha1.Subscriber_DeletedResources
+      get: /apps/natsimporter.eda.nokia.com/v1alpha1/namespaces/{namespace}/subscribers/_deleted
+  resources:
