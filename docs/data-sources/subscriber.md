@@ -23,7 +23,6 @@ description: |-
 ### Optional
 
 - `hash` (String) resource content will be returned as it was at the time of this git hash
-- `spec` (Attributes) spec defines the desired state of Subscriber (see [below for nested schema](#nestedatt--spec))
 
 ### Read-Only
 
@@ -32,69 +31,8 @@ description: |-
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--metadata))
+- `spec` (Attributes) spec defines the desired state of Subscriber (see [below for nested schema](#nestedatt--spec))
 - `status` (Attributes) status defines the observed state of Subscriber (see [below for nested schema](#nestedatt--status))
-
-<a id="nestedatt--spec"></a>
-### Nested Schema for `spec`
-
-Optional:
-
-- `ack` (Attributes) Ack Policy Configuration. (see [below for nested schema](#nestedatt--spec--ack))
-- `batch_size` (Number)
-- `client_name` (String) Client name.
-For Jetstream this is the consumer durable name.
-- `condition` (String) Condition to check. CEL expression.
-If not set, the message is published.
-- `credentials_secret_name` (String) NATS Credentials. A secret name with a 'username' and 'password' keys.
-- `data` (String) Go template for the payload to publish.
-Must return a JSON string.
-Available fields: .msg.subject, .msg.data, .msg.headers
-- `deliver_policy` (String) Deliver policy.
-- `max_bytes` (Number)
-- `mode` (String) Jetstream Subscriber Mode. Required only when type is Jetstream.
-- `path` (String) Go template for the path where to publish the message.
-Available fields: .msg.subject, .msg.data, .msg.headers
-- `pull_timeout` (String) Expiry timer for the pull request
-- `servers` (List of String) List of NATS servers to connect to.
-- `subject` (String) Subject to subscribe to.
-- `tls` (Attributes) TLS configuration. (see [below for nested schema](#nestedatt--spec--tls))
-- `type` (String) Type of subscriber.
-
-<a id="nestedatt--spec--ack"></a>
-### Nested Schema for `spec.ack`
-
-Optional:
-
-- `ack_policy` (String) NATS Ack Policy.
-- `ack_wait` (String) NATS Ack Wait time.
-- `max_retries` (Number) NATS Max Retries.
-
-
-<a id="nestedatt--spec--tls"></a>
-### Nested Schema for `spec.tls`
-
-Optional:
-
-- `from_files` (Attributes) Certificates files. (see [below for nested schema](#nestedatt--spec--tls--from_files))
-- `from_secret` (String) Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.
-Both `tls.crt` and `tls.key` must be present.
-If `ca.crt` is not present and `.trustBundle` is not set
-the remote server certificate is not verified.
-- `trust_bundle` (String) ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to
-verify the remote server certificates.
-
-<a id="nestedatt--spec--tls--from_files"></a>
-### Nested Schema for `spec.tls.from_files`
-
-Optional:
-
-- `ca_file` (String) Path to a certificate authority file.
-- `cert_file` (String) The client certificate file location.
-- `key_file` (String) The client private key location.
-- `skip_verify` (Boolean) If true the client will not verify the server's certificate.
-
-
-
 
 <a id="nestedatt--alarms"></a>
 ### Nested Schema for `alarms`
@@ -126,6 +64,68 @@ Read-Only:
 - `namespace` (String)
 
 
+<a id="nestedatt--spec"></a>
+### Nested Schema for `spec`
+
+Read-Only:
+
+- `ack` (Attributes) Ack Policy Configuration. (see [below for nested schema](#nestedatt--spec--ack))
+- `batch_size` (Number)
+- `client_name` (String) Client name.
+For Jetstream this is the consumer durable name.
+- `condition` (String) Condition to check. CEL expression.
+If not set, the message is published.
+- `credentials_secret_name` (String) NATS Credentials. A secret name with a 'username' and 'password' keys.
+- `data` (String) Go template for the payload to publish.
+Must return a JSON string.
+Available fields: .msg.subject, .msg.data, .msg.headers
+- `deliver_policy` (String) Deliver policy.
+- `max_bytes` (Number)
+- `mode` (String) Jetstream Subscriber Mode. Required only when type is Jetstream.
+- `path` (String) Go template for the path where to publish the message.
+Available fields: .msg.subject, .msg.data, .msg.headers
+- `pull_timeout` (String) Expiry timer for the pull request
+- `servers` (List of String) List of NATS servers to connect to.
+- `subject` (String) Subject to subscribe to.
+- `tls` (Attributes) TLS configuration. (see [below for nested schema](#nestedatt--spec--tls))
+- `type` (String) Type of subscriber.
+
+<a id="nestedatt--spec--ack"></a>
+### Nested Schema for `spec.ack`
+
+Read-Only:
+
+- `ack_policy` (String) NATS Ack Policy.
+- `ack_wait` (String) NATS Ack Wait time.
+- `max_retries` (Number) NATS Max Retries.
+
+
+<a id="nestedatt--spec--tls"></a>
+### Nested Schema for `spec.tls`
+
+Read-Only:
+
+- `from_files` (Attributes) Certificates files. (see [below for nested schema](#nestedatt--spec--tls--from_files))
+- `from_secret` (String) Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.
+Both `tls.crt` and `tls.key` must be present.
+If `ca.crt` is not present and `.trustBundle` is not set
+the remote server certificate is not verified.
+- `trust_bundle` (String) ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to
+verify the remote server certificates.
+
+<a id="nestedatt--spec--tls--from_files"></a>
+### Nested Schema for `spec.tls.from_files`
+
+Read-Only:
+
+- `ca_file` (String) Path to a certificate authority file.
+- `cert_file` (String) The client certificate file location.
+- `key_file` (String) The client private key location.
+- `skip_verify` (Boolean) If true the client will not verify the server's certificate.
+
+
+
+
 <a id="nestedatt--status"></a>
 ### Nested Schema for `status`
 
@@ -137,3 +137,4 @@ Read-Only:
 - `error` (String)
 - `last_reconnected_time` (String)
 - `last_seen_time` (String)
+- `stream` (String)

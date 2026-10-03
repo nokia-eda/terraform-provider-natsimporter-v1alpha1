@@ -184,31 +184,31 @@
                     {
                         "name": "spec",
                         "single_nested": {
-                            "computed_optional_required": "optional",
+                            "computed_optional_required": "computed",
                             "attributes": [
                                 {
                                     "name": "ack",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "attributes": [
                                             {
                                                 "name": "ack_policy",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "NATS Ack Policy."
                                                 }
                                             },
                                             {
                                                 "name": "ack_wait",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "NATS Ack Wait time."
                                                 }
                                             },
                                             {
                                                 "name": "max_retries",
                                                 "int64": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "NATS Max Retries."
                                                 }
                                             }
@@ -219,75 +219,75 @@
                                 {
                                     "name": "batch_size",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed"
                                     }
                                 },
                                 {
                                     "name": "client_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Client name.\nFor Jetstream this is the consumer durable name."
                                     }
                                 },
                                 {
                                     "name": "condition",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Condition to check. CEL expression.\nIf not set, the message is published."
                                     }
                                 },
                                 {
                                     "name": "credentials_secret_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
                                     }
                                 },
                                 {
                                     "name": "data",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                     }
                                 },
                                 {
                                     "name": "deliver_policy",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Deliver policy."
                                     }
                                 },
                                 {
                                     "name": "max_bytes",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed"
                                     }
                                 },
                                 {
                                     "name": "mode",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
                                     }
                                 },
                                 {
                                     "name": "path",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                     }
                                 },
                                 {
                                     "name": "pull_timeout",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Expiry timer for the pull request"
                                     }
                                 },
                                 {
                                     "name": "servers",
                                     "list": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "element_type": {
                                             "string": {}
                                         },
@@ -297,45 +297,45 @@
                                 {
                                     "name": "subject",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Subject to subscribe to."
                                     }
                                 },
                                 {
                                     "name": "tls",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "attributes": [
                                             {
                                                 "name": "from_files",
                                                 "single_nested": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "attributes": [
                                                         {
                                                             "name": "ca_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "Path to a certificate authority file."
                                                             }
                                                         },
                                                         {
                                                             "name": "cert_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "The client certificate file location."
                                                             }
                                                         },
                                                         {
                                                             "name": "key_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "The client private key location."
                                                             }
                                                         },
                                                         {
                                                             "name": "skip_verify",
                                                             "bool": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "If true the client will not verify the server's certificate."
                                                             }
                                                         }
@@ -346,14 +346,14 @@
                                             {
                                                 "name": "from_secret",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
                                                 }
                                             },
                                             {
                                                 "name": "trust_bundle",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
                                                 }
                                             }
@@ -364,7 +364,7 @@
                                 {
                                     "name": "type",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Type of subscriber."
                                     }
                                 }
@@ -409,6 +409,12 @@
                                 },
                                 {
                                     "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "stream",
                                     "string": {
                                         "computed_optional_required": "computed"
                                     }
@@ -563,31 +569,31 @@
                                     {
                                         "name": "spec",
                                         "single_nested": {
-                                            "computed_optional_required": "optional",
+                                            "computed_optional_required": "computed",
                                             "attributes": [
                                                 {
                                                     "name": "ack",
                                                     "single_nested": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "attributes": [
                                                             {
                                                                 "name": "ack_policy",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "NATS Ack Policy."
                                                                 }
                                                             },
                                                             {
                                                                 "name": "ack_wait",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "NATS Ack Wait time."
                                                                 }
                                                             },
                                                             {
                                                                 "name": "max_retries",
                                                                 "int64": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "NATS Max Retries."
                                                                 }
                                                             }
@@ -598,75 +604,75 @@
                                                 {
                                                     "name": "batch_size",
                                                     "int64": {
-                                                        "computed_optional_required": "optional"
+                                                        "computed_optional_required": "computed"
                                                     }
                                                 },
                                                 {
                                                     "name": "client_name",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Client name.\nFor Jetstream this is the consumer durable name."
                                                     }
                                                 },
                                                 {
                                                     "name": "condition",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Condition to check. CEL expression.\nIf not set, the message is published."
                                                     }
                                                 },
                                                 {
                                                     "name": "credentials_secret_name",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
                                                     }
                                                 },
                                                 {
                                                     "name": "data",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                                     }
                                                 },
                                                 {
                                                     "name": "deliver_policy",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Deliver policy."
                                                     }
                                                 },
                                                 {
                                                     "name": "max_bytes",
                                                     "int64": {
-                                                        "computed_optional_required": "optional"
+                                                        "computed_optional_required": "computed"
                                                     }
                                                 },
                                                 {
                                                     "name": "mode",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
                                                     }
                                                 },
                                                 {
                                                     "name": "path",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                                     }
                                                 },
                                                 {
                                                     "name": "pull_timeout",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Expiry timer for the pull request"
                                                     }
                                                 },
                                                 {
                                                     "name": "servers",
                                                     "list": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "element_type": {
                                                             "string": {}
                                                         },
@@ -676,45 +682,45 @@
                                                 {
                                                     "name": "subject",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Subject to subscribe to."
                                                     }
                                                 },
                                                 {
                                                     "name": "tls",
                                                     "single_nested": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "attributes": [
                                                             {
                                                                 "name": "from_files",
                                                                 "single_nested": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "attributes": [
                                                                         {
                                                                             "name": "ca_file",
                                                                             "string": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "Path to a certificate authority file."
                                                                             }
                                                                         },
                                                                         {
                                                                             "name": "cert_file",
                                                                             "string": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "The client certificate file location."
                                                                             }
                                                                         },
                                                                         {
                                                                             "name": "key_file",
                                                                             "string": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "The client private key location."
                                                                             }
                                                                         },
                                                                         {
                                                                             "name": "skip_verify",
                                                                             "bool": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "If true the client will not verify the server's certificate."
                                                                             }
                                                                         }
@@ -725,14 +731,14 @@
                                                             {
                                                                 "name": "from_secret",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
                                                                 }
                                                             },
                                                             {
                                                                 "name": "trust_bundle",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
                                                                 }
                                                             }
@@ -743,7 +749,7 @@
                                                 {
                                                     "name": "type",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Type of subscriber."
                                                     }
                                                 }
@@ -788,6 +794,12 @@
                                                 },
                                                 {
                                                     "name": "last_seen_time",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "stream",
                                                     "string": {
                                                         "computed_optional_required": "computed"
                                                     }
@@ -1004,31 +1016,31 @@
                     {
                         "name": "spec",
                         "single_nested": {
-                            "computed_optional_required": "optional",
+                            "computed_optional_required": "computed",
                             "attributes": [
                                 {
                                     "name": "ack",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "attributes": [
                                             {
                                                 "name": "ack_policy",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "NATS Ack Policy."
                                                 }
                                             },
                                             {
                                                 "name": "ack_wait",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "NATS Ack Wait time."
                                                 }
                                             },
                                             {
                                                 "name": "max_retries",
                                                 "int64": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "NATS Max Retries."
                                                 }
                                             }
@@ -1039,75 +1051,75 @@
                                 {
                                     "name": "batch_size",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed"
                                     }
                                 },
                                 {
                                     "name": "client_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Client name.\nFor Jetstream this is the consumer durable name."
                                     }
                                 },
                                 {
                                     "name": "condition",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Condition to check. CEL expression.\nIf not set, the message is published."
                                     }
                                 },
                                 {
                                     "name": "credentials_secret_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
                                     }
                                 },
                                 {
                                     "name": "data",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                     }
                                 },
                                 {
                                     "name": "deliver_policy",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Deliver policy."
                                     }
                                 },
                                 {
                                     "name": "max_bytes",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed"
                                     }
                                 },
                                 {
                                     "name": "mode",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
                                     }
                                 },
                                 {
                                     "name": "path",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                     }
                                 },
                                 {
                                     "name": "pull_timeout",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Expiry timer for the pull request"
                                     }
                                 },
                                 {
                                     "name": "servers",
                                     "list": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "element_type": {
                                             "string": {}
                                         },
@@ -1117,45 +1129,45 @@
                                 {
                                     "name": "subject",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Subject to subscribe to."
                                     }
                                 },
                                 {
                                     "name": "tls",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "attributes": [
                                             {
                                                 "name": "from_files",
                                                 "single_nested": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "attributes": [
                                                         {
                                                             "name": "ca_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "Path to a certificate authority file."
                                                             }
                                                         },
                                                         {
                                                             "name": "cert_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "The client certificate file location."
                                                             }
                                                         },
                                                         {
                                                             "name": "key_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "The client private key location."
                                                             }
                                                         },
                                                         {
                                                             "name": "skip_verify",
                                                             "bool": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed",
                                                                 "description": "If true the client will not verify the server's certificate."
                                                             }
                                                         }
@@ -1166,14 +1178,14 @@
                                             {
                                                 "name": "from_secret",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
                                                 }
                                             },
                                             {
                                                 "name": "trust_bundle",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed",
                                                     "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
                                                 }
                                             }
@@ -1184,7 +1196,7 @@
                                 {
                                     "name": "type",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed",
                                         "description": "Type of subscriber."
                                     }
                                 }
@@ -1229,6 +1241,12 @@
                                 },
                                 {
                                     "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "stream",
                                     "string": {
                                         "computed_optional_required": "computed"
                                     }
@@ -1390,31 +1408,31 @@
                                     {
                                         "name": "spec",
                                         "single_nested": {
-                                            "computed_optional_required": "optional",
+                                            "computed_optional_required": "computed",
                                             "attributes": [
                                                 {
                                                     "name": "ack",
                                                     "single_nested": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "attributes": [
                                                             {
                                                                 "name": "ack_policy",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "NATS Ack Policy."
                                                                 }
                                                             },
                                                             {
                                                                 "name": "ack_wait",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "NATS Ack Wait time."
                                                                 }
                                                             },
                                                             {
                                                                 "name": "max_retries",
                                                                 "int64": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "NATS Max Retries."
                                                                 }
                                                             }
@@ -1425,75 +1443,75 @@
                                                 {
                                                     "name": "batch_size",
                                                     "int64": {
-                                                        "computed_optional_required": "optional"
+                                                        "computed_optional_required": "computed"
                                                     }
                                                 },
                                                 {
                                                     "name": "client_name",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Client name.\nFor Jetstream this is the consumer durable name."
                                                     }
                                                 },
                                                 {
                                                     "name": "condition",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Condition to check. CEL expression.\nIf not set, the message is published."
                                                     }
                                                 },
                                                 {
                                                     "name": "credentials_secret_name",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
                                                     }
                                                 },
                                                 {
                                                     "name": "data",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                                     }
                                                 },
                                                 {
                                                     "name": "deliver_policy",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Deliver policy."
                                                     }
                                                 },
                                                 {
                                                     "name": "max_bytes",
                                                     "int64": {
-                                                        "computed_optional_required": "optional"
+                                                        "computed_optional_required": "computed"
                                                     }
                                                 },
                                                 {
                                                     "name": "mode",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Jetstream Subscriber Mode. Required only when type is Jetstream."
                                                     }
                                                 },
                                                 {
                                                     "name": "path",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers"
                                                     }
                                                 },
                                                 {
                                                     "name": "pull_timeout",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Expiry timer for the pull request"
                                                     }
                                                 },
                                                 {
                                                     "name": "servers",
                                                     "list": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "element_type": {
                                                             "string": {}
                                                         },
@@ -1503,45 +1521,45 @@
                                                 {
                                                     "name": "subject",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Subject to subscribe to."
                                                     }
                                                 },
                                                 {
                                                     "name": "tls",
                                                     "single_nested": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "attributes": [
                                                             {
                                                                 "name": "from_files",
                                                                 "single_nested": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "attributes": [
                                                                         {
                                                                             "name": "ca_file",
                                                                             "string": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "Path to a certificate authority file."
                                                                             }
                                                                         },
                                                                         {
                                                                             "name": "cert_file",
                                                                             "string": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "The client certificate file location."
                                                                             }
                                                                         },
                                                                         {
                                                                             "name": "key_file",
                                                                             "string": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "The client private key location."
                                                                             }
                                                                         },
                                                                         {
                                                                             "name": "skip_verify",
                                                                             "bool": {
-                                                                                "computed_optional_required": "optional",
+                                                                                "computed_optional_required": "computed",
                                                                                 "description": "If true the client will not verify the server's certificate."
                                                                             }
                                                                         }
@@ -1552,14 +1570,14 @@
                                                             {
                                                                 "name": "from_secret",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
                                                                 }
                                                             },
                                                             {
                                                                 "name": "trust_bundle",
                                                                 "string": {
-                                                                    "computed_optional_required": "optional",
+                                                                    "computed_optional_required": "computed",
                                                                     "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
                                                                 }
                                                             }
@@ -1570,7 +1588,7 @@
                                                 {
                                                     "name": "type",
                                                     "string": {
-                                                        "computed_optional_required": "optional",
+                                                        "computed_optional_required": "computed",
                                                         "description": "Type of subscriber."
                                                     }
                                                 }
@@ -1615,6 +1633,12 @@
                                                 },
                                                 {
                                                     "name": "last_seen_time",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "stream",
                                                     "string": {
                                                         "computed_optional_required": "computed"
                                                     }
@@ -1813,7 +1837,7 @@
                                 {
                                     "name": "ack",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "attributes": [
                                             {
                                                 "name": "ack_policy",
@@ -1876,27 +1900,27 @@
                                 {
                                     "name": "batch_size",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed_optional"
                                     }
                                 },
                                 {
                                     "name": "client_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "Client name.\nFor Jetstream this is the consumer durable name."
                                     }
                                 },
                                 {
                                     "name": "condition",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "Condition to check. CEL expression.\nIf not set, the message is published."
                                     }
                                 },
                                 {
                                     "name": "credentials_secret_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
                                     }
                                 },
@@ -1932,7 +1956,7 @@
                                 {
                                     "name": "max_bytes",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed_optional"
                                     }
                                 },
                                 {
@@ -1967,7 +1991,7 @@
                                 {
                                     "name": "pull_timeout",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "Expiry timer for the pull request"
                                     }
                                 },
@@ -2015,38 +2039,38 @@
                                 {
                                     "name": "tls",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "attributes": [
                                             {
                                                 "name": "from_files",
                                                 "single_nested": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed_optional",
                                                     "attributes": [
                                                         {
                                                             "name": "ca_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "Path to a certificate authority file."
                                                             }
                                                         },
                                                         {
                                                             "name": "cert_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "The client certificate file location."
                                                             }
                                                         },
                                                         {
                                                             "name": "key_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "The client private key location."
                                                             }
                                                         },
                                                         {
                                                             "name": "skip_verify",
                                                             "bool": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "If true the client will not verify the server's certificate."
                                                             }
                                                         }
@@ -2057,14 +2081,14 @@
                                             {
                                                 "name": "from_secret",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed_optional",
                                                     "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
                                                 }
                                             },
                                             {
                                                 "name": "trust_bundle",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed_optional",
                                                     "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
                                                 }
                                             }
@@ -2135,6 +2159,12 @@
                                 },
                                 {
                                     "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "stream",
                                     "string": {
                                         "computed_optional_required": "computed_optional"
                                     }
@@ -2322,7 +2352,7 @@
                                 {
                                     "name": "ack",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "attributes": [
                                             {
                                                 "name": "ack_policy",
@@ -2385,27 +2415,27 @@
                                 {
                                     "name": "batch_size",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed_optional"
                                     }
                                 },
                                 {
                                     "name": "client_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "Client name.\nFor Jetstream this is the consumer durable name."
                                     }
                                 },
                                 {
                                     "name": "condition",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "Condition to check. CEL expression.\nIf not set, the message is published."
                                     }
                                 },
                                 {
                                     "name": "credentials_secret_name",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "NATS Credentials. A secret name with a 'username' and 'password' keys."
                                     }
                                 },
@@ -2441,7 +2471,7 @@
                                 {
                                     "name": "max_bytes",
                                     "int64": {
-                                        "computed_optional_required": "optional"
+                                        "computed_optional_required": "computed_optional"
                                     }
                                 },
                                 {
@@ -2476,7 +2506,7 @@
                                 {
                                     "name": "pull_timeout",
                                     "string": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "description": "Expiry timer for the pull request"
                                     }
                                 },
@@ -2524,38 +2554,38 @@
                                 {
                                     "name": "tls",
                                     "single_nested": {
-                                        "computed_optional_required": "optional",
+                                        "computed_optional_required": "computed_optional",
                                         "attributes": [
                                             {
                                                 "name": "from_files",
                                                 "single_nested": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed_optional",
                                                     "attributes": [
                                                         {
                                                             "name": "ca_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "Path to a certificate authority file."
                                                             }
                                                         },
                                                         {
                                                             "name": "cert_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "The client certificate file location."
                                                             }
                                                         },
                                                         {
                                                             "name": "key_file",
                                                             "string": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "The client private key location."
                                                             }
                                                         },
                                                         {
                                                             "name": "skip_verify",
                                                             "bool": {
-                                                                "computed_optional_required": "optional",
+                                                                "computed_optional_required": "computed_optional",
                                                                 "description": "If true the client will not verify the server's certificate."
                                                             }
                                                         }
@@ -2566,14 +2596,14 @@
                                             {
                                                 "name": "from_secret",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed_optional",
                                                     "description": "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified."
                                                 }
                                             },
                                             {
                                                 "name": "trust_bundle",
                                                 "string": {
-                                                    "computed_optional_required": "optional",
+                                                    "computed_optional_required": "computed_optional",
                                                     "description": "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates."
                                                 }
                                             }
@@ -2644,6 +2674,12 @@
                                 },
                                 {
                                     "name": "last_seen_time",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "stream",
                                     "string": {
                                         "computed_optional_required": "computed_optional"
                                     }

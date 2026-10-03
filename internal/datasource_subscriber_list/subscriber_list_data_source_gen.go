@@ -106,17 +106,17 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 								"ack": schema.SingleNestedAttribute{
 									Attributes: map[string]schema.Attribute{
 										"ack_policy": schema.StringAttribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "NATS Ack Policy.",
 											MarkdownDescription: "NATS Ack Policy.",
 										},
 										"ack_wait": schema.StringAttribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "NATS Ack Wait time.",
 											MarkdownDescription: "NATS Ack Wait time.",
 										},
 										"max_retries": schema.Int64Attribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "NATS Max Retries.",
 											MarkdownDescription: "NATS Max Retries.",
 										},
@@ -126,64 +126,64 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 											AttrTypes: AckValue{}.AttributeTypes(ctx),
 										},
 									},
-									Optional:            true,
+									Computed:            true,
 									Description:         "Ack Policy Configuration.",
 									MarkdownDescription: "Ack Policy Configuration.",
 								},
 								"batch_size": schema.Int64Attribute{
-									Optional: true,
+									Computed: true,
 								},
 								"client_name": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Client name.\nFor Jetstream this is the consumer durable name.",
 									MarkdownDescription: "Client name.\nFor Jetstream this is the consumer durable name.",
 								},
 								"condition": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Condition to check. CEL expression.\nIf not set, the message is published.",
 									MarkdownDescription: "Condition to check. CEL expression.\nIf not set, the message is published.",
 								},
 								"credentials_secret_name": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "NATS Credentials. A secret name with a 'username' and 'password' keys.",
 									MarkdownDescription: "NATS Credentials. A secret name with a 'username' and 'password' keys.",
 								},
 								"data": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers",
 									MarkdownDescription: "Go template for the payload to publish.\nMust return a JSON string.\nAvailable fields: .msg.subject, .msg.data, .msg.headers",
 								},
 								"deliver_policy": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Deliver policy.",
 									MarkdownDescription: "Deliver policy.",
 								},
 								"max_bytes": schema.Int64Attribute{
-									Optional: true,
+									Computed: true,
 								},
 								"mode": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Jetstream Subscriber Mode. Required only when type is Jetstream.",
 									MarkdownDescription: "Jetstream Subscriber Mode. Required only when type is Jetstream.",
 								},
 								"path": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers",
 									MarkdownDescription: "Go template for the path where to publish the message.\nAvailable fields: .msg.subject, .msg.data, .msg.headers",
 								},
 								"pull_timeout": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Expiry timer for the pull request",
 									MarkdownDescription: "Expiry timer for the pull request",
 								},
 								"servers": schema.ListAttribute{
 									ElementType:         types.StringType,
-									Optional:            true,
+									Computed:            true,
 									Description:         "List of NATS servers to connect to.",
 									MarkdownDescription: "List of NATS servers to connect to.",
 								},
 								"subject": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Subject to subscribe to.",
 									MarkdownDescription: "Subject to subscribe to.",
 								},
@@ -192,22 +192,22 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 										"from_files": schema.SingleNestedAttribute{
 											Attributes: map[string]schema.Attribute{
 												"ca_file": schema.StringAttribute{
-													Optional:            true,
+													Computed:            true,
 													Description:         "Path to a certificate authority file.",
 													MarkdownDescription: "Path to a certificate authority file.",
 												},
 												"cert_file": schema.StringAttribute{
-													Optional:            true,
+													Computed:            true,
 													Description:         "The client certificate file location.",
 													MarkdownDescription: "The client certificate file location.",
 												},
 												"key_file": schema.StringAttribute{
-													Optional:            true,
+													Computed:            true,
 													Description:         "The client private key location.",
 													MarkdownDescription: "The client private key location.",
 												},
 												"skip_verify": schema.BoolAttribute{
-													Optional:            true,
+													Computed:            true,
 													Description:         "If true the client will not verify the server's certificate.",
 													MarkdownDescription: "If true the client will not verify the server's certificate.",
 												},
@@ -217,17 +217,17 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 													AttrTypes: FromFilesValue{}.AttributeTypes(ctx),
 												},
 											},
-											Optional:            true,
+											Computed:            true,
 											Description:         "Certificates files.",
 											MarkdownDescription: "Certificates files.",
 										},
 										"from_secret": schema.StringAttribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified.",
 											MarkdownDescription: "Secret containing a `tls.crt`, a `tls.key` and a `ca.crt` keys.\nBoth `tls.crt` and `tls.key` must be present.\nIf `ca.crt` is not present and `.trustBundle` is not set\nthe remote server certificate is not verified.",
 										},
 										"trust_bundle": schema.StringAttribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates.",
 											MarkdownDescription: "ConfigMap containing a set of trust bundles (key `trust-bundle.pem`) used to\nverify the remote server certificates.",
 										},
@@ -237,12 +237,12 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 											AttrTypes: TlsValue{}.AttributeTypes(ctx),
 										},
 									},
-									Optional:            true,
+									Computed:            true,
 									Description:         "TLS configuration.",
 									MarkdownDescription: "TLS configuration.",
 								},
 								"type": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Type of subscriber.",
 									MarkdownDescription: "Type of subscriber.",
 								},
@@ -252,7 +252,7 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 									AttrTypes: SpecValue{}.AttributeTypes(ctx),
 								},
 							},
-							Optional:            true,
+							Computed:            true,
 							Description:         "spec defines the desired state of Subscriber",
 							MarkdownDescription: "spec defines the desired state of Subscriber",
 						},
@@ -274,6 +274,9 @@ func SubscriberListDataSourceSchema(ctx context.Context) schema.Schema {
 									Computed: true,
 								},
 								"last_seen_time": schema.StringAttribute{
+									Computed: true,
+								},
+								"stream": schema.StringAttribute{
 									Computed: true,
 								},
 							},
@@ -5192,6 +5195,24 @@ func (t StatusType) ValueFromObject(ctx context.Context, in basetypes.ObjectValu
 			fmt.Sprintf(`last_seen_time expected to be basetypes.StringValue, was: %T`, lastSeenTimeAttribute))
 	}
 
+	streamAttribute, ok := attributes["stream"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`stream is missing from object`)
+
+		return nil, diags
+	}
+
+	streamVal, ok := streamAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`stream expected to be basetypes.StringValue, was: %T`, streamAttribute))
+	}
+
 	if diags.HasError() {
 		return nil, diags
 	}
@@ -5203,6 +5224,7 @@ func (t StatusType) ValueFromObject(ctx context.Context, in basetypes.ObjectValu
 		Error:               errorVal,
 		LastReconnectedTime: lastReconnectedTimeVal,
 		LastSeenTime:        lastSeenTimeVal,
+		Stream:              streamVal,
 		state:               attr.ValueStateKnown,
 	}, diags
 }
@@ -5378,6 +5400,24 @@ func NewStatusValue(attributeTypes map[string]attr.Type, attributes map[string]a
 			fmt.Sprintf(`last_seen_time expected to be basetypes.StringValue, was: %T`, lastSeenTimeAttribute))
 	}
 
+	streamAttribute, ok := attributes["stream"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`stream is missing from object`)
+
+		return NewStatusValueUnknown(), diags
+	}
+
+	streamVal, ok := streamAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`stream expected to be basetypes.StringValue, was: %T`, streamAttribute))
+	}
+
 	if diags.HasError() {
 		return NewStatusValueUnknown(), diags
 	}
@@ -5389,6 +5429,7 @@ func NewStatusValue(attributeTypes map[string]attr.Type, attributes map[string]a
 		Error:               errorVal,
 		LastReconnectedTime: lastReconnectedTimeVal,
 		LastSeenTime:        lastSeenTimeVal,
+		Stream:              streamVal,
 		state:               attr.ValueStateKnown,
 	}, diags
 }
@@ -5467,11 +5508,12 @@ type StatusValue struct {
 	Error               basetypes.StringValue `tfsdk:"error"`
 	LastReconnectedTime basetypes.StringValue `tfsdk:"last_reconnected_time"`
 	LastSeenTime        basetypes.StringValue `tfsdk:"last_seen_time"`
+	Stream              basetypes.StringValue `tfsdk:"stream"`
 	state               attr.ValueState
 }
 
 func (v StatusValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 6)
+	attrTypes := make(map[string]tftypes.Type, 7)
 
 	var val tftypes.Value
 	var err error
@@ -5482,12 +5524,13 @@ func (v StatusValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error
 	attrTypes["error"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["last_reconnected_time"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["last_seen_time"] = basetypes.StringType{}.TerraformType(ctx)
+	attrTypes["stream"] = basetypes.StringType{}.TerraformType(ctx)
 
 	objectType := tftypes.Object{AttributeTypes: attrTypes}
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 6)
+		vals := make(map[string]tftypes.Value, 7)
 
 		val, err = v.AckPendingCount.ToTerraformValue(ctx)
 
@@ -5537,6 +5580,14 @@ func (v StatusValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error
 
 		vals["last_seen_time"] = val
 
+		val, err = v.Stream.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["stream"] = val
+
 		if err := tftypes.ValidateValue(objectType, vals); err != nil {
 			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
 		}
@@ -5573,6 +5624,7 @@ func (v StatusValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, 
 		"error":                 basetypes.StringType{},
 		"last_reconnected_time": basetypes.StringType{},
 		"last_seen_time":        basetypes.StringType{},
+		"stream":                basetypes.StringType{},
 	}
 
 	if v.IsNull() {
@@ -5592,6 +5644,7 @@ func (v StatusValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, 
 			"error":                 v.Error,
 			"last_reconnected_time": v.LastReconnectedTime,
 			"last_seen_time":        v.LastSeenTime,
+			"stream":                v.Stream,
 		})
 
 	return objVal, diags
@@ -5636,6 +5689,10 @@ func (v StatusValue) Equal(o attr.Value) bool {
 		return false
 	}
 
+	if !v.Stream.Equal(other.Stream) {
+		return false
+	}
+
 	return true
 }
 
@@ -5655,5 +5712,6 @@ func (v StatusValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		"error":                 basetypes.StringType{},
 		"last_reconnected_time": basetypes.StringType{},
 		"last_seen_time":        basetypes.StringType{},
+		"stream":                basetypes.StringType{},
 	}
 }

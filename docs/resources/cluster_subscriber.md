@@ -141,3 +141,4 @@ Optional:
 - `error` (String)
 - `last_reconnected_time` (String)
 - `last_seen_time` (String)
+- `stream` (String)
